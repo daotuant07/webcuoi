@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiệp Cưới Minh Khuê ❤️ Huyền Trân</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#f7efe9;
+      --card:#fff8f4;
+      --accent:#a66f65;
+      --accent-dark:#7d4d45;
+      --text:#3d2e2b;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:"Be Vietnam Pro", system-ui, sans-serif;
+      color:var(--text);
+      background:linear-gradient(rgba(247,239,233,.84), rgba(247,239,233,.92)),
+        url('https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=1400&auto=format&fit=crop') center/cover fixed;
+      min-height:100vh;
+    }
+
+    .wrap{max-width:920px;margin:0 auto;padding:28px 16px 56px}
+    .hero{
+      text-align:center;
+      padding:42px 24px;
+      background:rgba(255,248,244,.86);
+      border:1px solid rgba(166,111,101,.25);
+      border-radius:22px;
+      box-shadow:0 10px 35px rgba(100,58,52,.16);
+      backdrop-filter: blur(4px);
+    }
+
+    .script{font-family:"Great Vibes", cursive; font-size:52px; line-height:1.15; color:var(--accent-dark); margin:0}
+    .subtitle{letter-spacing:.18em;text-transform:uppercase;font-size:12px;margin:10px 0 18px;color:var(--accent)}
+    .date{font-size:28px;font-weight:600;margin:0}
+    .heart{font-size:30px;color:#c17b71;display:block;margin:8px 0}
+
+    .countdown{margin:30px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .count-item{background:var(--card);border:1px solid rgba(166,111,101,.22);border-radius:14px;padding:12px}
+    .count-item b{display:block;font-size:28px;color:var(--accent-dark)}
+    .count-item span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+
+    .section{margin-top:24px;background:rgba(255,248,244,.95);border-radius:18px;padding:24px;border:1px solid rgba(166,111,101,.2)}
+    h2{margin:0 0 16px;text-align:center;color:var(--accent-dark)}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .box{padding:16px;background:white;border-radius:12px;border:1px solid rgba(166,111,101,.18)}
+    .box h3{margin:0 0 8px;color:var(--accent-dark)}
+    .btn{display:inline-block;margin-top:10px;background:var(--accent);color:#fff;text-decoration:none;padding:8px 12px;border-radius:8px;font-size:14px}
+
+    .footer{text-align:center;margin-top:20px;font-size:14px;color:#7e635d}
+
+    @media (max-width:700px){
+      .script{font-size:40px}
+      .countdown{grid-template-columns:repeat(2,1fr)}
+      .grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <p class="subtitle">Thiệp cưới online</p>
+      <h1 class="script">Minh Khuê <span class="heart">❤️</span> Huyền Trân</h1>
+      <p class="date">Ngày cưới của chúng mình · 22.11.2026</p>
+
+      <div class="countdown" id="countdown">
+        <div class="count-item"><b id="d">0</b><span>Ngày</span></div>
+        <div class="count-item"><b id="h">0</b><span>Giờ</span></div>
+        <div class="count-item"><b id="m">0</b><span>Phút</span></div>
+        <div class="count-item"><b id="s">0</b><span>Giây</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Thông tin lễ cưới</h2>
+      <div class="grid">
+        <article class="box">
+          <h3>Lễ Vu Quy</h3>
+          <p><b>Nhà gái:</b> 07:00 · 22/11/2026</p>
+          <p>123 Đường Hoa Hồng, Q.1, TP.HCM</p>
+          <a class="btn" href="https://maps.google.com" target="_blank" rel="noreferrer">Xem bản đồ</a>
+        </article>
+        <article class="box">
+          <h3>Tiệc cưới</h3>
+          <p><b>Nhà hàng:</b> 18:00 · 22/11/2026</p>
+          <p>Trung tâm Hội nghị Riverside, TP.HCM</p>
+          <a class="btn" href="https://maps.google.com" target="_blank" rel="noreferrer">Xem bản đồ</a>
+        </article>
+      </div>
+    </section>
+
+    <p class="footer">Cảm ơn bạn đã đến và chung vui cùng tụi mình 💌</p>
+  </main>
+
+  <script>
+    const weddingDate = new Date('2026-11-22T18:00:00+07:00');
+    const d = document.getElementById('d');
+    const h = document.getElementById('h');
+    const m = document.getElementById('m');
+    const s = document.getElementById('s');
+
+    function updateCountdown() {
+      const now = new Date();
+      let diff = Math.max(0, weddingDate - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      diff -= days * 1000 * 60 * 60 * 24;
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      diff -= hours * 1000 * 60 * 60;
+      const minutes = Math.floor(diff / (1000 * 60));
+      diff -= minutes * 1000 * 60;
+      const seconds = Math.floor(diff / 1000);
+
+      d.textContent = days;
+      h.textContent = hours;
+      m.textContent = minutes;
+      s.textContent = seconds;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
